@@ -38,6 +38,7 @@ Pipeline: `src/main.py` (scrape) → `data/flights.csv` → `src/build_site.py` 
   - Colour scale copies the old spreadsheet: green `#57BB8A` → white at the median → red `#E67C73`. The price grids use fixed €20 / median / €200 ends, as the Excel conditional formatting did. Round trips use the 5th / median / 95th percentile.
   - "When to buy" tab (`#buy`): a buy window per flight and leg (`BUY_FROM`/`BUY_TO`/`CHEAP` in the JS, taken from a backtest of the 2025–26 seasons), plus a heatmap of median fares by days before departure. `build_site.py` `load_history` computes the heatmap from `data/archive/` seasons before the current one, skipping seasons tracked from less than 180 days out (2024).
   - The page is intentionally light-only (dark mode was removed at the owner's request).
+  - The look matches the owner's house website (`~/Documents/personal/websites/skopelos`): its "Kámen" palette (beige `--tint` header band, door-teal `--accent`), Lora uppercase headings, Poppins text, menu-style tabs with a teal underline. The green → red price colours stay as they are.
 
 ## Automation
 

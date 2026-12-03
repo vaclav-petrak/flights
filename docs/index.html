@@ -6,63 +6,75 @@
 <title>Skiathos Flights</title>
 <meta name="description" content="Daily Ryanair prices between Prague and Skiathos, round trips and house availability.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+<meta name="theme-color" content="#eee7d9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Colours and fonts follow the house website (palette "Kámen": limestone beige, door teal) */
 :root {
   color-scheme: light only;
-  --page: #f4f3ef;
+  --page: #fffdf9;
+  --tint: #eee7d9;
   --bg: #ffffff;
-  --panel: #f8f8f6;
-  --ink: #1b1b1a;
-  --ink-2: #5d5c58;
-  --muted: #8c8a84;
-  --line: #e7e6e1;
-  --line-strong: #cfcdc5;
-  --gone: #f4f4f2;
-  --accent: #1a73e8;
+  --panel: #f8f4ec;
+  --ink: #2b221c;
+  --ink-2: #4b423b;
+  --muted: #85796c;
+  --line: #ebe4d6;
+  --line-strong: #d3c7b1;
+  --gone: #f6f2ea;
+  --accent: #2f6f76;
+  --accent-dark: #24585e;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --warn: #b45309;
   --occ: #e67c73;
   --turn: #f2c94c;
   --occ-soft: #f6cdc9;
   --turn-soft: #fff0b8;
   --buy-soft: #c4e7d5;
-  --cell-ink: #1b1b1a;
-  --shadow: 0 1px 2px rgba(27, 27, 26, 0.04), 0 6px 24px rgba(27, 27, 26, 0.06);
+  --cell-ink: #2b221c;
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--page); color: var(--ink);
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 13px/1.5 var(--sans);
 }
 button { font: inherit; color: inherit; }
 .page { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
 
-/* ---------- header ---------- */
-.top { text-align: center; padding: 32px 0 4px; }
-h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-h1 .arrow { color: var(--muted); font-weight: 400; margin: 0 2px; }
-h1 .yr { color: var(--muted); font-weight: 500; }
-.checked { margin-top: 4px; font-size: 13px; color: var(--ink-2); }
+/* ---------- header: beige band, uppercase serif title, menu-style tabs ---------- */
+.top { background: var(--tint); text-align: center; padding: 36px 24px 0; }
+h1 {
+  margin: 0; font: 400 30px/1.2 var(--serif); text-transform: uppercase; letter-spacing: .02em; color: var(--ink);
+}
+/* short teal line under the title, as under the house site's headings */
+h1::after { content: ""; display: block; width: 40px; height: 2px; background: var(--accent); margin: 14px auto 0; }
+h1 .arrow { font-family: var(--sans); color: var(--muted); margin: 0 4px; }
+h1 .yr { color: var(--muted); }
+.checked { margin-top: 12px; font-size: 13px; color: var(--ink-2); }
 .checked .stale { color: var(--warn); font-weight: 600; }
-.notice { margin: 10px auto 0; font-size: 13px; color: var(--ink-2); max-width: 640px; }
+.notice { margin: 8px auto 0; font-size: 13px; color: var(--ink-2); max-width: 640px; }
 .notice:empty { display: none; }
 
-/* ---------- tabs: segmented control ---------- */
 .tabs {
-  display: inline-flex; gap: 2px; margin: 18px auto 0; padding: 3px; border-radius: 10px;
-  background: #e8e7e2; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  display: flex; justify-content: center; gap: 34px; margin: 26px auto 0; padding: 0 4px;
+  max-width: 100%; overflow-x: auto; scrollbar-width: none;
 }
 .tab {
-  border: 0; background: transparent; padding: 6px 16px; font-size: 13px; color: var(--ink-2);
-  cursor: pointer; border-radius: 8px; white-space: nowrap;
+  border: 0; background: transparent; padding: 0 0 14px; cursor: pointer; white-space: nowrap;
+  color: var(--ink); font-size: 11.5px; text-transform: uppercase; letter-spacing: .2em;
+  border-bottom: 2px solid transparent;
 }
-.tab:hover { color: var(--ink); }
+.tab:hover { border-color: var(--line-strong); }
 .tab .short { display: none; }
-.tab[aria-selected="true"] { background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(27, 27, 26, 0.12); }
+.tab[aria-selected="true"] { border-color: var(--accent); }
 
 /* ---------- views ---------- */
-.view { padding: 20px 0 40px; }
+.view { padding: 28px 0 48px; }
 .view[hidden] { display: none; }
 .block { width: fit-content; max-width: 100%; margin: 0 auto; }
 .toolbar {
@@ -82,14 +94,14 @@ h1 .yr { color: var(--muted); font-weight: 500; }
 .pax { display: inline-flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
 .pax label { display: inline-flex; align-items: center; gap: 4px; cursor: default; }
 .pax select {
-  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
-  border-radius: 6px; padding: 1px 2px; cursor: pointer;
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong);
+  border-radius: 4px; padding: 1px 2px; cursor: pointer;
 }
 
 /* ---------- panels + grids ---------- */
 .panel {
-  overflow: auto; max-height: calc(100vh - 230px); background: var(--bg);
-  border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); position: relative;
+  overflow: auto; max-height: calc(100vh - 260px); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 4px; position: relative;
 }
 table.grid { border-collapse: separate; border-spacing: 0; font-size: 11px; font-variant-numeric: tabular-nums; }
 .grid th, .grid td { padding: 0; }
@@ -140,14 +152,14 @@ table.trips { font-size: 12px; }
 .trips td.t:last-child { padding-right: 6px; }
 .trips tbody th + td.t { padding-left: 6px; }
 .card {
-  width: 112px; height: 46px; border-radius: 7px; padding: 6px 4px 0; text-align: center;
+  width: 112px; height: 46px; border-radius: 4px; padding: 6px 4px 0; text-align: center;
   color: var(--cell-ink); cursor: default; transition: transform .08s ease;
 }
 .card:hover, .card.sel { box-shadow: inset 0 0 0 2px var(--ink); }
 .card.empty { background: var(--gone); }
 a.card { display: block; text-decoration: none; cursor: pointer; }
 a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26, 0.15); }
-.card .tot { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.card .tot { font-size: 15px; font-weight: 600; line-height: 1.2; }
 .card .ret { font-size: 10.5px; opacity: 0.75; white-space: nowrap; line-height: 1.35; }
 .card .na { color: var(--muted); font-size: 11px; line-height: 1.2; padding-top: 2px; }
 .card.taken { color: var(--muted); }          /* house taken: faded colour + gray letters */
@@ -157,14 +169,14 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
 .trips.show-past tbody tr.past { display: table-row; opacity: 0.55; }
 
 /* ---------- house calendar ---------- */
-.cal-wrap { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 20px 22px 22px; }
+.cal-wrap { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 22px 24px 24px; }
 .cal-months { display: grid; grid-template-columns: repeat(3, 300px); gap: 28px 32px; }
 @media (max-width: 1100px) { .cal-months { grid-template-columns: repeat(2, 300px); } }
-.month h3 { margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+.month h3 { margin: 0 0 10px; font: 400 14px/1.3 var(--serif); text-transform: uppercase; letter-spacing: .06em; }
 .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
 .cal .dow { font-size: 10px; color: var(--muted); text-align: center; padding-bottom: 2px; }
 .cal .d {
-  min-height: 54px; border-radius: 6px; padding: 3px 4px 6px; font-size: 11px; position: relative;
+  min-height: 54px; border-radius: 3px; padding: 3px 4px 6px; font-size: 11px; position: relative;
   background: var(--panel); color: var(--ink-2); overflow: hidden;
 }
 .cal .d.blank { background: transparent; }
@@ -205,8 +217,8 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
 /* ---------- tooltip ---------- */
 .tip {
   position: fixed; z-index: 10; pointer-events: none; background: var(--bg); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px;
-  box-shadow: 0 8px 28px rgba(27, 27, 26, 0.16); max-width: 280px; display: none; line-height: 1.45;
+  border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font-size: 12px;
+  box-shadow: 0 8px 28px rgba(43, 34, 28, 0.16); max-width: 280px; display: none; line-height: 1.45;
 }
 .tip b { font-size: 14px; font-variant-numeric: tabular-nums; }
 .tip .muted { color: var(--ink-2); }
@@ -214,17 +226,19 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
 .tip .hint-book { color: var(--accent); margin-top: 3px; }
 .tip.pinned { pointer-events: auto; }
 .tip .book {
-  display: block; margin-top: 8px; padding: 7px 10px; border-radius: 6px; text-align: center;
-  background: #073590; color: #fff; font-weight: 600; text-decoration: none;
+  display: block; margin-top: 8px; padding: 9px 10px; border-radius: 4px; text-align: center;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .14em; text-decoration: none;
 }
+.tip .book:hover { background: var(--accent-dark); }
 
 
 @media (max-width: 720px) {
   .page { padding: 0; }
-  .top { padding: 20px 16px 0; }
-  h1 { font-size: 22px; }
-  .tabs { margin-top: 14px; }
-  .tab { padding: 6px 8px; }
+  .top { padding: 24px 16px 0; }
+  h1 { font-size: 21px; }
+  .tabs { margin-top: 18px; gap: 14px; justify-content: flex-start; }
+  .tab { padding-bottom: 10px; font-size: 10px; letter-spacing: .1em; }
   .tab .long { display: none; }
   .tab .short { display: inline; }
   .view { padding-top: 14px; }
@@ -239,19 +253,19 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
 </style>
 </head>
 <body>
+<header class="top">
+  <h1 id="title">Prague <span class="arrow">⇄</span> Skiathos</h1>
+  <div class="checked" id="checked"></div>
+  <div class="notice" id="notice"></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-view="trips">Round trips</button>
+    <button class="tab" role="tab" data-view="out">To Skiathos</button>
+    <button class="tab" role="tab" data-view="back">To Prague</button>
+    <button class="tab" role="tab" data-view="house">House<span class="long"> calendar</span></button>
+    <button class="tab" role="tab" data-view="buy"><span class="long">When to buy</span><span class="short">Buy</span></button>
+  </nav>
+</header>
 <div class="page">
-  <header class="top">
-    <h1 id="title">Prague <span class="arrow">⇄</span> Skiathos</h1>
-    <div class="checked" id="checked"></div>
-    <div class="notice" id="notice"></div>
-    <nav class="tabs" role="tablist">
-      <button class="tab" role="tab" data-view="trips">Round trips</button>
-      <button class="tab" role="tab" data-view="out">To Skiathos</button>
-      <button class="tab" role="tab" data-view="back">To Prague</button>
-      <button class="tab" role="tab" data-view="house">House<span class="long"> calendar</span></button>
-      <button class="tab" role="tab" data-view="buy"><span class="long">When to buy</span><span class="short">Buy</span></button>
-    </nav>
-  </header>
 
   <section class="view" id="view-trips" hidden>
     <div class="block">

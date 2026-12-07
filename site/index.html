@@ -188,9 +188,11 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
 .cal .d.today { box-shadow: inset 0 0 0 2px var(--accent); }
 .cal .d .n { font-weight: 600; }
 .cal .d .pl { position: absolute; top: 3px; right: 5px; font-size: 10px; }
-/* price per night for the whole house, at the bottom of the day */
-.cal .d .pr { position: absolute; left: 4px; bottom: 4px; font-size: 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-.house-link { color: var(--accent); font-weight: 500; }
+/* price per night for the whole house (EUR), in the middle of the day */
+.cal .d .pr { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-top: 6px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.house-intro { margin: 0 2px 16px; font-size: 13px; color: var(--ink-2); }
+.house-intro b { color: var(--ink); font-weight: 600; }
+.house-intro a { color: var(--accent); font-weight: 500; white-space: nowrap; }
 .cal .d.past { opacity: 0.45; }
 
 /* ---------- when to buy ---------- */
@@ -244,6 +246,7 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
   .tab .short { display: inline; }
   .view { padding-top: 14px; }
   .toolbar, .caption { padding-left: 16px; padding-right: 16px; }
+  .house-intro { margin-left: 16px; margin-right: 16px; }
   .panel, .cal-wrap { border-left: 0; border-right: 0; border-radius: 0; max-height: calc(100vh - 200px); }
   .cal-wrap { padding: 16px; }
   #view-house .block { width: auto; }
@@ -291,6 +294,7 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
   </section>
   <section class="view" id="view-house" hidden>
     <div class="block">
+      <p class="house-intro"><b>House for rent on Skopelos Island:</b> a stone house in Palio Klima, a short ferry ride from Skiathos. The price is per night for the whole house. <a href="https://petrak.io/skopelos/en.html">About the house →</a></p>
       <div class="toolbar" id="houseToolbar"></div>
       <div class="cal-wrap"><div class="cal-months" id="calendar"></div></div>
       <div class="caption">Price per night for the whole house: €100 in July and August, €80 in June and September, €40 from October to May</div>
@@ -711,8 +715,7 @@ function renderCalendar() {
   $("houseToolbar").replaceChildren(h("span", { class: "group" },
     h("span", null, "✈ flight day"),
     h("span", null, h("span", { class: "key-sw", style: "background:var(--turn-soft)" }), "arrival / departure"),
-    h("span", null, h("span", { class: "key-sw", style: "background:var(--occ-soft)" }), "occupied")),
-    h("a", { class: "house-link", href: "https://petrak.io/skopelos/en.html" }, "About the house →"));
+    h("span", null, h("span", { class: "key-sw", style: "background:var(--occ-soft)" }), "occupied")));
   const box = $("calendar");
   box.replaceChildren();
   const flightSet = new Set(flights);
@@ -730,7 +733,7 @@ function renderCalendar() {
       grid.append(h("div", { class: cls, title: `${fmtFull(d)} · ${STATE_LABEL[st]} · €${nightPrice(d)} per night` },
         h("span", { class: "n" }, toDate(d).getUTCDate()),
         isFlight ? h("span", { class: "pl" }, "✈") : null,
-        h("span", { class: "pr" }, "€" + nightPrice(d))));
+        h("span", { class: "pr" }, nightPrice(d))));
     }
     box.append(h("div", { class: "month" }, h("h3", null, fmt(m, { month: "long", year: "numeric" })), grid));
   }

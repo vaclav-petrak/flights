@@ -188,8 +188,9 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
 .cal .d.today { box-shadow: inset 0 0 0 2px var(--accent); }
 .cal .d .n { font-weight: 600; }
 .cal .d .pl { position: absolute; top: 3px; right: 5px; font-size: 10px; }
-.cal .d .fr { font-size: 10px; font-variant-numeric: tabular-nums; line-height: 1.3; white-space: nowrap; margin-top: 1px; }
-.cal .d .fr i { font-style: normal; color: var(--muted); margin-right: 2px; }
+/* price per night for the whole house, at the bottom of the day */
+.cal .d .pr { position: absolute; left: 4px; bottom: 4px; font-size: 10px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.house-link { color: var(--accent); font-weight: 500; }
 .cal .d.past { opacity: 0.45; }
 
 /* ---------- when to buy ---------- */
@@ -292,7 +293,7 @@ a.card:hover { box-shadow: inset 0 0 0 2px var(--ink), 0 2px 8px rgba(27, 27, 26
     <div class="block">
       <div class="toolbar" id="houseToolbar"></div>
       <div class="cal-wrap"><div class="cal-months" id="calendar"></div></div>
-      <div class="caption">Fares at the last check: → to Skiathos, ← to Prague</div>
+      <div class="caption">Price per night for the whole house: €100 in July and August, €80 in June and September, €40 from October to May</div>
     </div>
   </section>
   <section class="view" id="view-buy" hidden>
@@ -703,11 +704,15 @@ function renderTrips() {
 }
 
 // ---------- house calendar, like the calendar sheet ----------
+// Price per night for the whole house; keep in step with the house website
+// (~/Documents/personal/websites/skopelos: Pronájem tiles and seasonOf in script.js)
+const nightPrice = (iso) => { const m = +iso.slice(5, 7); return m === 7 || m === 8 ? 100 : m === 6 || m === 9 ? 80 : 40; };
 function renderCalendar() {
   $("houseToolbar").replaceChildren(h("span", { class: "group" },
     h("span", null, "✈ flight day"),
     h("span", null, h("span", { class: "key-sw", style: "background:var(--turn-soft)" }), "arrival / departure"),
-    h("span", null, h("span", { class: "key-sw", style: "background:var(--occ-soft)" }), "occupied")));
+    h("span", null, h("span", { class: "key-sw", style: "background:var(--occ-soft)" }), "occupied")),
+    h("a", { class: "house-link", href: "https://petrak.io/skopelos/en.html" }, "About the house →"));
   const box = $("calendar");
   box.replaceChildren();
   const flightSet = new Set(flights);
@@ -722,11 +727,10 @@ function renderCalendar() {
     for (let d = m; d.slice(0, 7) === m.slice(0, 7); d = addDays(d, 1)) {
       const st = dayState(d), isFlight = flightSet.has(d);
       const cls = ["d", st !== "free" ? st : isFlight && "flight", d < TODAY && "past", d === TODAY && "today"].filter(Boolean).join(" ");
-      grid.append(h("div", { class: cls, title: `${fmtFull(d)} · ${STATE_LABEL[st]}` },
+      grid.append(h("div", { class: cls, title: `${fmtFull(d)} · ${STATE_LABEL[st]} · €${nightPrice(d)} per night` },
         h("span", { class: "n" }, toDate(d).getUTCDate()),
-        isFlight ? [h("span", { class: "pl" }, "✈"),
-          h("div", { class: "fr" }, h("i", null, "→"), cur("out", d) ?? "–"),
-          h("div", { class: "fr" }, h("i", null, "←"), cur("back", d) ?? "–")] : null));
+        isFlight ? h("span", { class: "pl" }, "✈") : null,
+        h("span", { class: "pr" }, "€" + nightPrice(d))));
     }
     box.append(h("div", { class: "month" }, h("h3", null, fmt(m, { month: "long", year: "numeric" })), grid));
   }
